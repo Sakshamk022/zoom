@@ -1,6 +1,7 @@
-import { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import React, { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
+import { Inter, Space_Grotesk } from 'next/font/google';
 
 import './globals.css';
 import '@stream-io/video-react-sdk/dist/css/styles.css';
@@ -8,7 +9,6 @@ import 'react-datepicker/dist/react-datepicker.css';
 import { Toaster } from '@/components/ui/toaster';
 
 const inter = Inter({ subsets: ['latin'] });
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
@@ -22,11 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <ClerkProvider
       appearance={{
